@@ -65,11 +65,10 @@
   .gros { width: 100%; justify-content: center; padding: 14px 20px; font-size: 16px; }
 
   /* Règles */
-  .regles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
-  @media (max-width: 720px) { .regles { grid-template-columns: 1fr; } }
-  .regle { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 12px; background: var(--fond); border: 1px solid var(--bord); font-size: 13px; color: var(--doux); }
-  .regle svg { flex: none; width: 18px; height: 18px; color: var(--accent); margin-top: 1px; }
-  .regle strong { color: var(--texte); display: block; font-size: 13.5px; }
+  .haut-outil { text-align: center; margin-bottom: 20px; }
+  .puces { list-style: none; margin: 6px 0 0; padding: 0; display: inline-flex; flex-direction: column; gap: 4px; text-align: left; color: var(--doux); font-size: 14px; }
+  .puces li { display: flex; align-items: center; gap: 10px; }
+  .puces li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
   .date-jour { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-pale); padding: 6px 12px; border-radius: 999px; margin-bottom: 14px; }
   .date-jour svg { width: 16px; height: 16px; }
 
@@ -81,7 +80,6 @@
   .depot.survol { transform: scale(1.01); }
   .depot .icone { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--carte); color: var(--accent); border: 1px solid var(--bord); margin-bottom: 4px; }
   .depot .icone svg { width: 24px; height: 24px; }
-  .depot .etape { position: absolute; top: 10px; left: 12px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--pale); }
   .depot strong { font-size: 15px; }
   .depot span { color: var(--doux); font-size: 13px; }
   .depot .choisis { margin-top: 6px; font-size: 13px; color: var(--pale); overflow-wrap: anywhere; }
@@ -161,14 +159,15 @@
   </section>
 
   <section class="carte" id="outil" hidden>
-    <div class="date-jour">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
-      <span>Date d'utilisation : <span id="dateUtilisation"></span></span>
-    </div>
-    <div class="regles">
-      <div class="regle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div><strong>Aujourd'hui et après</strong>Les jours passés du planning ne sont pas touchés.</div></div>
-      <div class="regle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><div><strong>Saisies protégées</strong>Vos saisies ne sont jamais modifiées ; seules les cases vides et les propres saisies du générateur sont complétées.</div></div>
-      <div class="regle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><div><strong>Fichier d'origine conservé</strong>Mise en forme, formules et notes intactes.</div></div>
+    <div class="haut-outil">
+      <div class="date-jour">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+        <span>Date d'utilisation : <span id="dateUtilisation"></span></span>
+      </div>
+      <div><ul class="puces">
+        <li>Les jours passés du planning ne sont pas modifiés.</li>
+        <li>Vos saisies manuelles ne sont jamais remplacées.</li>
+      </ul></div>
     </div>
 
     <div class="depots" id="depots"></div>
@@ -261,8 +260,8 @@
     const jour = { a: maintenant.getFullYear(), m: maintenant.getMonth() + 1, j: maintenant.getDate(), js: maintenant.getDay() };
     const horodatage = jour.a + "-" + pad2(jour.m) + "-" + pad2(jour.j);
     $("dateUtilisation").textContent = JOURS[jour.js] + " " + pad2(jour.j) + "/" + pad2(jour.m) + "/" + jour.a;
-    const DEPOTS = [{ cle: "planning", etape: "Étape 1", titre: "Planning en cours", aide: "Fichier Excel (.xlsx)", accept: ".xlsx", multiple: false, icone: ICONE_FICHIER },
-      { cle: "edi", etape: "Étape 2", titre: "Extraction EDI MyReport", aide: "Une ou plusieurs (.xlsx)", accept: ".xlsx", multiple: true, icone: ICONE_EDI }];
+    const DEPOTS = [{ cle: "planning", titre: "Planning à compléter", accept: ".xlsx", multiple: false, icone: ICONE_FICHIER },
+      { cle: "edi", titre: "Extraction LiveTrack", accept: ".xlsx", multiple: true, icone: ICONE_EDI }];
     const bouton = $("generer"), etat = $("etat"), lien = $("lien");
     const fichiers = {};
     let urlPrecedente = null;
@@ -272,12 +271,11 @@
       const id = "fichier-" + d.cle;
       const label = document.createElement("label");
       label.className = "depot"; label.htmlFor = id;
-      const e = document.createElement("span"); e.className = "etape"; e.textContent = d.etape;
       const ic = document.createElement("div"); ic.className = "icone"; ic.innerHTML = d.icone;
       const t = document.createElement("strong"); t.textContent = d.titre;
-      const s = document.createElement("span"); s.textContent = "Déposer ici ou cliquer · " + d.aide;
+      const s = document.createElement("span"); s.textContent = "Déposer ici ou sélectionner un fichier";
       const c = document.createElement("span"); c.className = "choisis"; c.textContent = "Aucun fichier choisi";
-      label.append(e, ic, t, s, c);
+      label.append(ic, t, s, c);
       const input = document.createElement("input");
       input.type = "file"; input.id = id; input.accept = d.accept; input.multiple = d.multiple;
       const prendre = function (liste) {
